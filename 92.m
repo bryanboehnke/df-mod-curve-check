@@ -166,6 +166,6 @@ for D in todo do
     end if;
 end for;
 
-print "Nr. of divisors D such that D+iD0 in W_7^1:", #todo2;
+print "Nr. of divisors D such that D+iD0 in W_8^1:", #todo2;
 
 assert #todo2 eq 0;
