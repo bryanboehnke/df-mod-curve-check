@@ -128,20 +128,9 @@ for part in good_parts do
         // check the dimension of L(D)
         dim := Dimension(D);
         
-        // if D moves, 
-        // determine if a divisor linearly equivalent to D was already added to the list
+        // if D moves, add to the list
         if dim gt 1 then
-            already_checked := false;
-            for old_divisor in divs do
-                if IsLinearlyEquivalent(D, old_divisor) then
-                    already_checked := true;
-                end if;
-            end for;
-            
-            // otherwise, add D to the list
-            if not already_checked then
-                Append(~divs, D);
-            end if;
+            Append(~divs, D);
         end if;
 
         counter:= counter +1;

@@ -1,9 +1,9 @@
 /*
-Showing that X_0(92) has no translates of E in W_8^1 over F_5
+Showing that X_0(92) has no translates of E in W_8^1 over F_3
 (genus 10, mult 1)
 */
 
-SetSeed(31415,0)
+SetSeed(31415,0);
 
 // Pick a prime of good reduction
 p := 3;
@@ -95,28 +95,15 @@ end for;
 // find all ways to get a deg 8 divisor as sum of lower degree places
 parts := Partitions(8);
 
-// only consider ones that can possibly move: 
+/only consider ones that can possibly move: 
 // pigeonhole principle implies that any deg 7 divisor that moves must be linearly equivalent
 // to a divisor with at most #X(F_p) // p+1 deg 1 places in its support
-// good_parts := [];
-// for P in parts do
-//     if Multiplicity(P, 1) le (#Points(XF)) div (p+1) then
-//         Append(~good_parts, P);
-//     end if;
-// end for;
-
-good_parts := [
-    [ 8 ],
-    [ 7, 1 ],
-    [ 6, 2 ],
-    [ 5, 3 ],
-    [ 5, 2, 1 ],
-    [ 4, 4 ],
-    [ 4, 3, 1 ],
-    [ 4, 2, 2 ],
-    [ 3, 3, 2 ],
-    [ 3, 2, 2, 1 ]]
-
+good_parts := [];
+for P in parts do
+     if Multiplicity(P, 1) le (#Points(XF)) div (p+1) then
+         Append(~good_parts, P);
+     end if;
+end for;
 
 print "Checking which deg 8 divisors move.";
 
@@ -149,20 +136,9 @@ for part in good_parts do
         // check the dimension of L(D)
         dim := Dimension(D);
 
-        // if D moves, 
-        // determine if a divisor linearly equivalent to D was already added to the list
+        // if D moves, add to list
         if dim gt 1 then
-            already_checked := false;
-            for old_divisor in divs do
-                if IsLinearlyEquivalent(D, old_divisor) then
-                    already_checked := true;
-                end if;
-            end for;
-            
-            // otherwise, add D to the list
-            if not already_checked then
-                Append(~divs, D);
-            end if;
+            Append(~divs, D);
         end if;
 
         counter:= counter +1;
@@ -190,6 +166,6 @@ for D in todo do
     end if;
 end for;
 
-print "Nr. of divisors D such that D+iD0 in W_7^1:", #todo2;
+print "Nr. of divisors D such that D+iD0 in W_8^1:", #todo2;
 
 assert #todo2 eq 0;
